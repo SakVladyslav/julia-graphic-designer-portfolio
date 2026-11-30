@@ -12,6 +12,8 @@ import { routerBasename } from "./utils/url/routerBasename.ts";
 import { siteHeadTags } from "./utils/seo/siteHeadTags.ts";
 import type { PrerenderPage } from "./utils/seo/sitePages.ts";
 
+export { caseChunkHeadLinks } from "./utils/ssr/caseChunkHeadLinks.ts";
+
 export interface RenderedPage {
   pathname: string;
   output: string;

@@ -11,8 +11,10 @@ if (template.includes('property="og:title"')) {
   throw new Error("Prerender expected the built index.html to have no share tags yet");
 }
 
+const manifestPath = join(dist, ".vite", "manifest.json");
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const serverEntry = pathToFileURL(join(dist, "server", "entry-server.js")).href;
-const { renderPages } = await import(serverEntry);
+const { caseChunkHeadLinks, renderPages } = await import(serverEntry);
 const pages = await renderPages();
 const assetsDir = join(dist, "assets");
 const arrowFile = readdirSync(assetsDir).find(
@@ -29,6 +31,23 @@ function alignBundledAssets(html) {
 
 function escapeText(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+}
+
+function addCaseChunkLinks(html, pathname) {
+  const links = caseChunkHeadLinks(pathname, manifest);
+  if (links === "") {
+    return html;
+  }
+
+  // After the entry stylesheet, so case rules come later in the cascade.
+  // That matches the order the lazy chunk used when it appended its own link.
+  const withLinks = html.replace(/\n[ \t]*<\/head>/, `\n    ${links}\n  </head>`);
+  if (withLinks === html) {
+    throw new Error("Prerender could not find the document head", {
+      cause: { pathname },
+    });
+  }
+  return withLinks;
 }
 
 for (const page of pages) {
@@ -55,8 +74,9 @@ for (const page of pages) {
 
   const file = join(dist, page.output);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, withBody);
+  writeFileSync(file, addCaseChunkLinks(withBody, page.pathname));
   console.log(`prerendered ${page.pathname} -> ${page.output}`);
 }
 
+rmSync(join(dist, ".vite"), { recursive: true, force: true });
 rmSync(join(dist, "server"), { recursive: true, force: true });

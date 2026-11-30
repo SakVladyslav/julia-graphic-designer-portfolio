@@ -8,6 +8,10 @@ import { siteHead } from "./src/vite/siteHead.ts";
 // https://vite.dev/config/
 export default defineConfig({
   base: "/",
+  build: {
+    // scripts/prerender.mjs reads dist/.vite/manifest.json for the case CSS link.
+    manifest: true,
+  },
   plugins: [react(), siteHead(), siteDiscovery(), previewRoutes()],
   test: {
     environment: "jsdom",
