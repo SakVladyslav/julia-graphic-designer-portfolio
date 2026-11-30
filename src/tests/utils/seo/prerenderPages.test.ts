@@ -2,12 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { SITE_DESCRIPTION, SITE_OWNER } from "../../../constants/site";
 
+import { clampMetaDescription } from "../../../utils/seo/clampMetaDescription";
+import { headForPath } from "../../../utils/seo/headForPath";
 import { pageCanonicalUrl } from "../../../utils/seo/pageCanonicalUrl";
-import {
-  clampMetaDescription,
-  headForPath,
-  prerenderPages,
-} from "../../../utils/seo/prerenderPages";
+import { prerenderPages } from "../../../utils/seo/prerenderPages";
 import { siteHeadTags } from "../../../utils/seo/siteHeadTags";
 
 describe("clampMetaDescription", () => {

@@ -45,6 +45,7 @@ export default function ProjectVisual({ project, priority = false }: ProjectVisu
           height={image.textureHeight}
           loading={loading}
           decoding="async"
+          fetchPriority={priority ? "low" : undefined}
           aria-hidden="true"
         />
         <div className="lovespace-ring">

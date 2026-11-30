@@ -5,8 +5,9 @@
 @use "../../../styles/breakpoints" as *;
 @use "./case-scale" as *;
 
-$lovespace-palette-grain: url("/projects/lovespace/lovespace-grain.webp");
-$lovespace-palette-grain-tile: 1024px;
+// A 512px crop of lovespace-grain.webp at its own pixel size, so the grain matches the frames.
+$lovespace-palette-grain: url("/projects/lovespace/lovespace-grain-tile.webp");
+$lovespace-palette-grain-tile: 512px;
 $lovespace-palette-grain-opacity: 0.07;
 .case-page--lovespace .case-media--phone {
   display: none;

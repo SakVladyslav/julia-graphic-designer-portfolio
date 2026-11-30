@@ -12,6 +12,7 @@ const STATIC_FILES = [
   "public/Favicon.svg",
   "public/apple-touch-icon.png",
   "public/og.png",
+  "public/projects/lovespace/lovespace-grain-tile.webp",
   "src/assets/hero-arrow.svg",
   "src/assets/menu.svg",
   "src/assets/menu-close.svg",

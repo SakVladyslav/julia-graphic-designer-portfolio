@@ -25,7 +25,8 @@ describe("ProjectVisual", () => {
 
     expect(photo).toHaveAttribute("fetchpriority", "high");
     expect(photo).toHaveAttribute("srcset", expect.stringContaining("640w"));
-    expect(texture).not.toHaveAttribute("fetchpriority");
+    expect(texture).toHaveAttribute("fetchpriority", "low");
+    expect(texture).toHaveAttribute("loading", "eager");
     expect(texture).toHaveAttribute(
       "srcset",
       expect.stringContaining("lovespace-texture-640w.webp 640w"),

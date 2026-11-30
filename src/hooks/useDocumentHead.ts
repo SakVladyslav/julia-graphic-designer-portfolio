@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { OG_IMAGE, SITE_OWNER } from "../constants/site.ts";
 
 import { personJsonLd } from "../utils/seo/personJsonLd.ts";
-import { headForPath } from "../utils/seo/prerenderPages.ts";
+import { headForPath } from "../utils/seo/headForPath.ts";
 
 interface MetaTag {
   attribute: "name" | "property";
